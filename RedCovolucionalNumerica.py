@@ -3,7 +3,7 @@
 # Genera datos sintéticos
 # Se emplea keras
 # Usando dos capas ocultas con ReLU
-# 13 de Febreo de 2026
+# 19 de Febreo de 2026
 # Apoyado: https://youtu.be/4sWhhQwHqug?si=8HHl7MvVqTn0HnuR Adaptado de: https://colab.research.google.com/drive/1NUWKrIDDaLS-K539TGEsRk9ch28YDGCm?usp=sharing#scrollTo=ieoOy8Kp_DSL
 # Autores: Capistran Ortiz Diego y Baizabal Acosta Ismael
 
@@ -111,10 +111,10 @@ def crear_y_compilar_modelo():
     el optimizador y la función de pérdida para su compilación.
     """
     modelo = tf.keras.models.Sequential([
-        tf.keras.layers.Conv2D(32, (3,3), activation='relu', input_shape=(28, 28, 1)), # Capa de convolución de entrada con un tamaño de 28x28 y el canal de color
+        tf.keras.layers.Conv2D(64, (3,3), activation='relu', input_shape=(28, 28, 1)), # Capa de convolución de entrada con un tamaño de 28x28 y el canal de color
         tf.keras.layers.MaxPooling2D(2, 2), # Capa de agrupación
 
-        tf.keras.layers.Conv2D(64, (3,3), activation='relu'), # Capa de convolución
+        tf.keras.layers.Conv2D(128, (3,3), activation='relu'), # Capa de convolución
         tf.keras.layers.MaxPooling2D(2,2), # Capa de agrupación
 
         tf.keras.layers.Dropout(0.5), # Regularización para evitar memorización (overfitting)
